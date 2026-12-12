@@ -61,6 +61,7 @@ Information about the metrics for anomaly detection and intuition behind the met
 | Algorithm | F1 | FAR, % | MAR, %
 |---|---|---|---
 |Perfect detector | 1 | 0 | 0
+|[InvariantPillar-DynOp](https://github.com/hugstr33s-art/turbulence-cascade-invariants/blob/main/audits/benchmark_skab_zero_training.py) | 0.81 | 24.78 | 16.63
 |Conv-AE |0.78 | 13.55 | 28.02
 |MSET |0.78 | 39.73 | 14.13
 |T-squared+Q (PCA-based) | 0.76 | 26.62 | 24.92
