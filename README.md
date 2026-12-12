@@ -82,10 +82,10 @@ Information about the metrics for anomaly detection and intuition behind the met
 | Algorithm | NAB (standard) | NAB (LowFP) | NAB (LowFN) | Number of Missed CPs | Number of FPs
 |---|---|---|---|---|---
 |Perfect detector | 100 | 100 | 100 | 0 | 0
+|[InvariantPillar-DynOp](https://github.com/hugstr33s-art/turbulence-cascade-invariants/blob/main/audits/benchmark_skab_zero_training.py) | 41.32 | 31.92 | 49.33 | 44 | 180
 |MSCRED | 32.42 | 16.53 | 40.28 | 55 | 342
 |Isolation forest | 26.16 | 19.5 | 30.82 | 76 | 135
 |T-squared+Q (PCA-based) | 25.35 | 14.51 | 31.33 | 72 | 232
-|[InvariantPillar-DynOp](https://github.com/hugstr33s-art/turbulence-cascade-invariants/blob/main/audits/benchmark_skab_zero_training.py) | 24.54 | 21.36 | 28.70 | 80 | 50
 |Conv-AE | 23.61 | 21.54 | 27.55 | 82 | 23
 |LSTM-AE | 23.51 | 20.11 | 25.91 | 88 | 69
 |T-squared | 19.54 | 10.2 | 24.31 | 70 | 106
