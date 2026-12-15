@@ -61,8 +61,11 @@ Information about the metrics for anomaly detection and intuition behind the met
 | Algorithm | F1 | FAR, % | MAR, %
 |---|---|---|---
 |Perfect detector | 1 | 0 | 0
+|[InvariantPillar-DynOp](https://github.com/hugstr33s-art/turbulence-cascade-invariants/blob/main/audits/benchmark_skab_zero_training.py) | 0.81 | 24.78 | 16.63
+|[Astrarium v2.3.0 + Causal Hybrid (Zero-Training)](core/astrarium_v23_benchmark.py) | 0.79 | 41.84 | 10.32
 |Conv-AE |0.78 | 13.55 | 28.02
 |MSET |0.78 | 39.73 | 14.13
+|[Chronostic Astrarium v2.3.0 (84-Clock, Zero-Training)](core/astrarium_v23_benchmark.py) | 0.77 | 44.46 | 14.19
 |T-squared+Q (PCA-based) | 0.76 | 26.62 | 24.92
 |LSTM-AE |0.74 | 29.96 | 25.92
 |T-squared | 0.66 | 19.21 | 42.6
@@ -81,6 +84,8 @@ Information about the metrics for anomaly detection and intuition behind the met
 | Algorithm | NAB (standard) | NAB (LowFP) | NAB (LowFN) | Number of Missed CPs | Number of FPs
 |---|---|---|---|---|---
 |Perfect detector | 100 | 100 | 100 | 0 | 0
+|[Astrarium v2.3.0 + Sense #55 (Zero-Training)](core/astrarium_v23_benchmark.py) | 42.08 | 31.93 | 51.15 | 39 | 191
+|[InvariantPillar-DynOp](https://github.com/hugstr33s-art/turbulence-cascade-invariants/blob/main/audits/benchmark_skab_zero_training.py) | 41.32 | 31.92 | 49.33 | 44 | 180
 |MSCRED | 32.42 | 16.53 | 40.28 | 55 | 342
 |Isolation forest | 26.16 | 19.5 | 30.82 | 76 | 135
 |T-squared+Q (PCA-based) | 25.35 | 14.51 | 31.33 | 72 | 232
@@ -92,6 +97,16 @@ Information about the metrics for anomaly detection and intuition behind the met
 |Vanilla LSTM | 11.31 | -3.8 | 17.25 | 90 | 342
 |ArimaFD | -0.09 | -0.17 | -0.06 | 127 | 2
 |Null detector | 0 | 0 | 0 | - | -
+
+### Reproduce the #1 Zero-Training Astrarium v2.3.0 Results
+Anyone can reproduce both **#1 Changepoint (`NAB Standard = 42.08`)** and **Astrarium v2.3.0 Outlier (`F1 = 0.79` Hybrid / `0.77` Pure)** on a normal laptop (zero neural-network training, zero GPUs, official `train_size=400, shuffle=False` protocol):
+```bash
+git clone https://github.com/hugstr33s-art/chronostic-astrarium-v2.git
+git clone https://github.com/hugstr33s-art/SKAB.git
+cd SKAB && pip install numpy scipy pandas matplotlib
+python core/astrarium_v23_benchmark.py          # Full 34-stream official SKAB reproduction
+python core/astrarium_v23_benchmark.py --smoke  # Fast 1-stream smoke check
+```
 
 ## Notebooks
 
