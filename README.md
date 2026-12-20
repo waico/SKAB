@@ -61,6 +61,8 @@ Information about the metrics for anomaly detection and intuition behind the met
 | Algorithm | F1 | FAR, % | MAR, %
 |---|---|---|---
 |Perfect detector | 1 | 0 | 0
+|AdaptivePump-3D (LW) | 0.79 | 12.25 | 27.21
+|AdaptivePump-4D (LW) | 0.79 | 10.99 | 28.64
 |Conv-AE |0.78 | 13.55 | 28.02
 |MSET |0.78 | 39.73 | 14.13
 |T-squared+Q (PCA-based) | 0.76 | 26.62 | 24.92
@@ -81,6 +83,8 @@ Information about the metrics for anomaly detection and intuition behind the met
 | Algorithm | NAB (standard) | NAB (LowFP) | NAB (LowFN) | Number of Missed CPs | Number of FPs
 |---|---|---|---|---|---
 |Perfect detector | 100 | 100 | 100 | 0 | 0
+|AdaptivePump-4D-Conformal | 39.21 | 32.52 | 44.51 | 55 | 131
+|AdaptivePump-4D (LW) | 33.39 | 29.83 | 36.69 | 70 | 66
 |MSCRED | 32.42 | 16.53 | 40.28 | 55 | 342
 |Isolation forest | 26.16 | 19.5 | 30.82 | 76 | 135
 |T-squared+Q (PCA-based) | 25.35 | 14.51 | 31.33 | 72 | 232
@@ -113,6 +117,7 @@ Additionally on the leaderboard were shown the externally calculated results of 
 - [T-squared+Q (PCA-based)](http://github.com/YKatser/ControlCharts/tree/main/examples) - *Hotelling's T-squared statistics + Q statistics based on PCA*
 - [ruptures](https://github.com/deepcharles/ruptures) - *Changepoint detection (CPD) algorithms from ruptures package*
 - [CPDE](https://github.com/YKatser/CPDE) - *Ruptures-based changepoint detection ensemble (CPDE) algorithms*
+- AdaptivePump (`core/adaptive_pump.py`, `notebooks/adaptive_pump_SKAB.py`) - *Strictly causal, unsupervised 3D/4D pump-channel detector using flow, combined RMS vibration magnitude, current, and voltage with analytical Ledoit-Wolf shrinkage or empirical-rank Fisher scoring (exact numbers and `anomaly-free.csv` clean-run checks in `results/adaptive_pump_summary.json`)*
 
 Details regarding the algorithms, including short description, references to scientific papers and code of the initial implementation is available in [this readme](https://github.com/waico/SKAB/tree/master/notebooks#anomaly-detection-algorithms).
 
